@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background-color: #050505;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+/* ── HIDES SCROLLBAR GLOBALLY WHILE KEEPING SCROLL FUNCTIONAL ── */
+  scrollbar-width: none;               /* Firefox */
+  -ms-overflow-style: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #bef264;
+  color: #050505;
+}
+
+.animated-shell {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  background:
+    linear-gradient(rgba(190, 242, 100, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(190, 242, 100, 0.055) 1px, transparent 1px),
+    #050505;
+  background-size: 44px 44px;
+}
+
+.animated-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.08), transparent 32%),
+    linear-gradient(240deg, rgba(190, 242, 100, 0.12), transparent 38%);
+  opacity: 0.75;
+}
+
+.glass-panel {
+  border: 1px solid rgba(190, 242, 100, 0.22);
+  background: rgba(10, 10, 10, 0.82);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px);
+}
+
+.lime-button {
+  background: #bef264;
+  color: #050505;
+  box-shadow: 0 14px 36px rgba(190, 242, 100, 0.22);
+}
+
+.lime-button:hover {
+  background: #d9f99d;
+  transform: translateY(-1px);
+}
+
+.lime-focus:focus {
+  border-color: #bef264;
+  box-shadow: 0 0 0 3px rgba(190, 242, 100, 0.18);
+}
+
+.lime-card-hover {
+  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.lime-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(190, 242, 100, 0.5);
+  box-shadow: 0 16px 44px rgba(190, 242, 100, 0.08);
+}
+
+.gsap-prep {
+  will-change: transform, opacity;
+}
